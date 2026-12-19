@@ -1,0 +1,4 @@
+variable,support,empirical_skewness,candidate_mle_distributions,climatological_literature_justification
+Near-Surface Wind Speed (wind_ms),"(0, +Inf)",0.5092,"Weibull (2-param), Gamma, Lognormal","Strictly positive and right-skewed boundary-layer wind speeds follow 2-parameter Weibull and Gamma laws (Justus et al., 1978; Carta et al., 2009)."
+Near-Surface Air Temperature (tair_c),"(-Inf, +Inf)",-0.6374,"Normal (within season), GEV (annual maxima)","Seasonally stratified daily temperatures approximate Gaussian fluctuations (Wilks, 2011), while annual heat extremes follow GEV theory (Coles, 2001)."
+Surface Air Pressure (psurf_hpa),"(0, +Inf)",0.0739,"Normal (within season), GEV (annual minima/maxima)",Hydrostatic surface pressure exhibits symmetric synoptic fluctuations within monsoon regimes and GEV behavior in cyclone/anticyclone extremes.
