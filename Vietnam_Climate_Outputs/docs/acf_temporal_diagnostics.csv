@@ -1,4 +1,0 @@
-variable,n_daily,lag1_acf,lag7_acf,lag30_acf,ljung_box_Q10,ljung_box_pval
-psurf_hpa,23740,0.9674,0.8579,0.7062,185859.95,0
-tair_c,23740,0.969,0.8904,0.7417,196000.87,0
-wind_ms,23740,0.8721,0.5737,0.332,99501.77,0
