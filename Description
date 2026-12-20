@@ -1,0 +1,15 @@
+Package: STS3409VietnamClimate
+Title: Interactive Maximum Likelihood Estimation for Vietnam Climate Indicators
+Version: 1.0.0
+Description: Interactive ShinyR dashboard and offline data cleaning script for MLE analysis of daily NASA Earthdata (GLDAS) climate data for Vietnam.
+Imports:
+    shiny,
+    bslib,
+    dplyr,
+    ggplot2,
+    plotly,
+    readr,
+    tibble
+Suggests:
+    rstudioapi,
+    zip
