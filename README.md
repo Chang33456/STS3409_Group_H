@@ -1,133 +1,106 @@
 # STS3409: Interactive Maximum Likelihood Estimation for Vietnam Climate Indicators
 
-[![R](https://img.shields.io/badge/R-%3E%3D%204.2.0-blue.svg)](https://www.r-project.org/) [![Shiny](https://img.shields.io/badge/Shiny-Interactive%20Dashboard-2E86C1.svg)](https://shiny.posit.co/) [![Course](https://img.shields.io/badge/Course-STS3409%20Computational%20Statistics-1B4F72.svg)](#)
-
-An interactive **ShinyR** web application and reproducible data-wrangling pipeline applying **Maximum Likelihood Estimation (MLE)** methods (Chapter 5) to over 60 years of daily climatological records for **Vietnam (ASEAN)**.
-
-* **Course:** STS3409 – Computational Statistics (Group Assignment 1, SCL)
-* **Instructor:** Dr. Ahmad Hakiim Jamaluddin
-* **Study Region:** Vietnam (ASEAN)
-* **Repository:** [Chang33456/STS3409_Group_H](https://github.com/Chang33456/STS3409)
-* **Live Shiny App:** https://farhatinfathillah.shinyapps.io/myshinyapp/
+**Course:** STS3409 – Computational Statistics (Group Assignment 1)  
+**Instructor:** Dr. Ahmad Hakiim Jamaluddin  
+**Study Region:** Vietnam (ASEAN)  
+**Live ShinyR App:** [https://farhatinfathillah.shinyapps.io/myshinyapp/](https://farhatinfathillah.shinyapps.io/myshinyapp/)  
+**GitHub Repository:** [https://github.com/Chang33456/STS3409_Group_H](https://github.com/Chang33456/STS3409_Group_H)
 
 ---
 
-## 1. Data Source & Compliance
+## 1. Project Overview & Data Specifications
 
-All raw climate series are sourced from **NASA Earthdata (GLDAS format)**, satisfying all STS3409 data requirements:
+This repository delivers an end-to-end, reproducible **Maximum Likelihood Estimation (MLE)** workflow on 65 calendar years of daily climate data for Vietnam, sourced from **NASA Earthdata (Giovanni / GLDAS CLSM025 Daily v2.0)** and stored in `Rcoding and csv/`:
 
-| Requirement | Specification | Our Dataset |
-| :--- | :--- | :--- |
-| **Domain** | Climate data only | Near-Surface Wind Speed, Air Temperature, Surface Air Pressure |
-| **Geography** | Single ASEAN country | Vietnam |
-| **Volume** | Minimum 50 years daily ($n \ge 18,250$) | **65 calendar years (`1950-01-01` to `2014-12-30`, $n = 23,740$ daily obs/variable)** |
-| **Variables** | Minimum 3 distinct variables | **3 variables**: `Wind_ms` ($\text{m/s}$), `Tair_C` ($^\circ\text{C}$), `Psurf_hPa` ($\text{hPa}$) |
-| **Approved Source** | NASA Earthdata / World Bank | NASA Earthdata (GLDAS format) |
+| Raw File | Climate Variable | Raw Unit | Clean Column | Converted Unit |
+| :--- | :--- | :--- | :--- | :--- |
+| `Rcoding and csv/Air_Temp.csv` | Near-surface air temperature | K | `Tair_K`, `Tair_C` | °C (`Tair_K - 273.15`) |
+| `Rcoding and csv/Wind_speed.csv` | Near-surface wind speed | m/s | `Wind_ms` | m/s |
+| `Rcoding and csv/Air_Pres.csv` | Surface air pressure | Pa | `Psurf_Pa`, `Psurf_hPa` | hPa (`Psurf_Pa / 100`) |
 
-### Raw CSV Files (Located in `Rcoding and csv/`)
-
-* `Air_Temp.csv` — Near-surface air temperature (raw unit: $\text{K}$, converted to $^\circ\text{C} = \text{K} - 273.15$)
-* `Wind_speed.csv` — Near-surface wind speed (raw unit: $\text{m/s}$)
-* `Air_Pres.csv` — Surface air pressure (raw unit: $\text{Pa}$, converted to $\text{hPa} = \text{Pa} / 100$)
-
-> **Data Audit Note:** Although the GLDAS CSV metadata header lists an end date of `2023-01-31`, the actual verified daily observations span **`1950-01-01` to `2014-12-30`** ($23,740$ valid rows per variable, 0 missing values, 0 `-9999` sentinel codes, and 64 complete calendar years plus 364/365 days in 2014).
+- **Actual Observation Period:** `1950-01-01` to `2014-12-30` (**23,740** daily records per variable; exceeds the GA1 minimum of 50 years / 18,250 observations).
+- **Data Quality:** Zero missing dates, zero duplicate dates, and zero `-9999` fill values after skipping the 8-line Giovanni header. *(Note: the raw CSV header lists `2023-01-31` as the requested end date, while actual rows end on `2014-12-30`, giving 64 full calendar years plus 364/365 days in 2014.)*
+- **Monsoon Regimes:** Northeast Monsoon (Nov–Mar: `9,830` days), Southwest Monsoon (May–Sep: `9,945` days), Inter-Monsoon (Apr & Oct: `3,965` days).
 
 ---
 
-## 2. Repository Structure & Relationship Between Scripts
+## 2. Repository Structure
 
 ```text
-STS3409/
+STS3409_Group_H/
 ├── Rcoding and csv/
-│   ├── Air_Temp.csv          # Raw NASA GLDAS air temperature data
-│   ├── Wind_speed.csv        # Raw NASA GLDAS wind speed data
-│   └── Air_Pres.csv          # Raw NASA GLDAS surface air pressure data
-├── Rcoding-v2.R              # Offline data cleaning, QA audit & diagnostic exports
-├── app.R / New.R             # Interactive ShinyR MLE Dashboard (standalone deployment)
-├── DESCRIPTION               # Package dependencies (or renv.lock)
-└── README.md                 # Project documentation & reproduction guide
+│   ├── Air_Pres.csv                         # Raw surface air pressure (Pa)
+│   ├── Air_Temp.csv                         # Raw near-surface air temperature (K)
+│   ├── Wind_speed.csv                       # Raw near-surface wind speed (m/s)
+│   └── Rcoding.R                            # Offline data cleaning, audit, ACF & dictionary script
+├── ShinyR/
+│   └── ShinyR.R                             # Interactive ShinyR dashboard (core deliverable)
+├── Vietnam_Climate_Outputs/                 # Pre-generated outputs exported from Rcoding.R
+│   ├── acf_temporal_diagnostics.csv         # ACF & Ljung-Box tests (Daily / 10-day Thinned / Annual Maxima)
+│   ├── data_dictionary.csv                  # Variable metadata, units, formulas & summary stats
+│   ├── distribution_justification.csv       # Skewness & literature justification for MLE candidates
+│   ├── raw_ingestion_audit.csv              # Raw vs. clean row counts & missing/sentinel audit
+│   ├── seasonal_summary.csv                 # Summary statistics by monsoon regime
+│   ├── vietnam_climate_annual_extremes.csv  # Annual maxima & minima (CSV)
+│   ├── vietnam_climate_annual_extremes.rds  # Annual maxima & minima (RDS)
+│   ├── vietnam_climate_annual_maxima.csv    # Annual block maxima with peak dates (CSV)
+│   ├── vietnam_climate_annual_maxima.rds    # Annual block maxima with peak dates (RDS)
+│   ├── vietnam_climate_daily_clean.csv      # Cleaned merged daily dataset, n = 23,740 (CSV)
+│   ├── vietnam_climate_daily_clean.rds      # Cleaned merged daily dataset, n = 23,740 (RDS)
+│   ├── vietnam_climate_thinned_10d.csv      # 10-day thinned subset (CSV)
+│   └── vietnam_climate_thinned_10d.rds      # 10-day thinned subset (RDS)
+├── Description                              # R package dependencies (standard name: DESCRIPTION)
+└── README.md                                # Project documentation & reproduction guide
 ```
 
-### How `ShinyR`, the Shiny App, and the Data Source Work Together
+### How `Rcoding.R` and `ShinyR.R` Relate
 
-To ensure both **scientific reproducibility** and **reliable cloud deployment** on `shinyapps.io`, this repository separates offline auditing from the interactive web application while enforcing the **exact same cleaning logic** (`clean_gldas_df()`):
+Both scripts apply the **exact same cleaning, unit-conversion, and 3-season stratification rules** (`skip = 8`, filter invalid dates / `NA` / `-9999`, inner join on `time`, `K → °C`, `Pa → hPa`), producing identical sample sizes (`n = 23,740`) and estimates:
 
-1. **`ShinyR` (Offline Data Cleaning & Audit Pipeline):**
-   * **Read Order:** Checks local CSV files first, with automatic fallback to GitHub (`Rcoding and csv/` and repo root).
-   * **Purpose:** Performs strict ingestion auditing (checking missing dates, duplicates, `NA`, and `-9999` codes), computes seasonal summaries, runs ACF temporal-dependency diagnostics (daily, 10-day thinned, and annual maxima), and generates the cleaned datasets (`vietnam_climate_daily_clean.csv`, `vietnam_climate_annual_maxima.csv`, etc.) along with data dictionaries for the scientific report.
-2. **ShinyR Application (`ShinyR`):**
-   * **Read Order:** Fetches the raw CSVs directly from GitHub (`Rcoding and csv/`) as the primary source, with automatic fallback to local files if offline.
-   * **Purpose:** Applies the identical `clean_gldas_df()` function (`skip = 8`, trim date whitespace, coerce numeric, remove `NA` and `-9999`, `inner_join` by `time`, convert units, and classify the 3 monsoon regimes) so the app can run standalone in the cloud without requiring pre-generated intermediate files.
-   * **Consistency Guarantee:** Both `Rcoding-v2.R` and the Shiny app produce the exact same sample size ($n = 23,740$), variable names (`time`, `Wind_ms`, `Tair_C`, `Psurf_hPa`), seasonal groupings, and statistical estimates.
+- **`Rcoding and csv/Rcoding.R`** runs **offline** (reads local CSVs first, with GitHub fallback) to perform quality audits, leap-year checks, and ACF/Ljung-Box diagnostics. All 13 generated CSV/RDS files have been collected in `Vietnam_Climate_Outputs/` for direct inspection.
+- **`ShinyR/ShinyR.R`** is **self-contained for shinyapps.io deployment**: it fetches the 3 raw CSVs directly from GitHub (`Rcoding and csv/`, with local fallback) and cleans them in memory via `clean_gldas_df()`, avoiding broken paths from missing intermediate files.
 
 ---
 
-## 3. Core Features of the ShinyR Dashboard
+## 3. ShinyR Dashboard Features (`ShinyR/ShinyR.R`)
 
-The application is structured into four interactive tabs aligned with the STS3409 rubric:
-
-1. **Data Explorer:** Interactive sample summary value boxes ($n$, mean, SD, skewness), historical time series with LOWESS trend (`1950–2014`), empirical histogram, and monsoon-regime boxplots (`Northeast Monsoon: Nov–Mar`, `Southwest Monsoon: May–Sep`, `Inter-Monsoon: Apr & Oct`).
-2. **MLE Engine:** Overflow-safe analytical log-likelihood, score vector ($\nabla \ell(\hat{\theta}) \approx 0$), `optim()` BFGS estimation with analytical-gradient polishing, AIC/BIC, mathematical formulations, and score root verification curves for **Weibull**, **Gamma**, and **Normal** distributions.
-3. **Likelihood Surfaces:** Fast vectorized 2D log-likelihood contour plots with exact $(1-\alpha)$ Wilks joint confidence region boundary and interactive 3D Plotly surface plots.
-4. **Inference & Diagnostics:** Observed Fisher Information matrix $I(\hat{\theta}) = -H(\hat{\theta})$, asymptotic covariance matrix $I(\hat{\theta})^{-1}$, comparison of symmetric **Wald CIs** vs. asymmetric **Profile Likelihood CIs**, profile log-likelihood curves, fitted PDF overlay, empirical vs. theoretical CDF, Q-Q plot, and PIT normal quantile residuals.
-
-> **Handling Temporal Dependencies:** Users can switch the Temporal Regime control between all daily records, specific monsoon seasons, and **Annual Maxima (Block Maxima)** to evaluate how seasonality and autocorrelation affect MLE and parameter uncertainty.
+1. **Data Explorer:** Time series with LOWESS trend, empirical histogram, summary cards (`n`, mean, SD, skewness), and seasonal monsoon boxplots.
+2. **MLE Engine:** **Weibull**, **Gamma**, and **Normal** fits across All Daily, 3 monsoon regimes, and Annual Maxima — reporting log-likelihood $\ell(\hat{\theta})$, AIC/BIC, convergence status, analytical formulas, and score root checks ($\partial \ell / \partial \theta = 0$).
+3. **Likelihood Surfaces:** Interactive Plotly 2D contour plot with $(1-\alpha)$ Wilks joint confidence region and 3D log-likelihood surface.
+4. **Inference & Diagnostics:** Observed Fisher Information $I(\hat{\theta})$, covariance matrix $I(\hat{\theta})^{-1}$, Wald vs. Profile Likelihood CIs (with asymmetry ratios), PDF overlay, ECDF vs. theoretical CDF, Q-Q plot, and quantile residuals.
 
 ---
 
-## 4. Prerequisites & Package Installation
+## 4. How to Run Locally
 
-Requires **R ($\ge 4.2.0$)**. Install all required packages by running:
+### Prerequisites
 
 ```r
 install.packages(c(
-  "shiny",
-  "bslib",
-  "dplyr",
-  "ggplot2",
-  "plotly"
+  "shiny", "bslib", "dplyr", "ggplot2", "plotly",   # Required for ShinyR/ShinyR.R
+  "readr", "tibble"                                  # Additional for Rcoding and csv/Rcoding.R
 ))
 ```
 
----
+*(Optional for `Rcoding.R`: `rstudioapi` and `zip` for automatic path detection and ZIP bundling.)*
 
-## 5. How to Run Locally
-
-### Option A: Clone the Repository
+### Option A: Run the ShinyR Dashboard
 
 ```bash
-git clone https://github.com/Chang33456/STS3409.git
-cd STS3409
+git clone https://github.com/Chang33456/STS3409_Group_H.git
+cd STS3409_Group_H
 ```
-
-### Option B: Run the Data Cleaning & Audit Script (`Rcoding-v2.R`)
-
-Open R or RStudio in the repository folder and run:
 
 ```r
-source("Rcoding-v2.R")
+shiny::runApp("ShinyR/ShinyR.R")
 ```
 
-This will clean the three raw CSV files, run temporal dependency & data-quality audits, and export the cleaned datasets and summary tables.
+*(When online, `ShinyR.R` fetches the raw CSVs automatically from GitHub. If running offline, copy `Air_Temp.csv`, `Wind_speed.csv`, and `Air_Pres.csv` into `ShinyR/`.)*
 
-### Option C: Launch the Interactive Shiny Dashboard
-
-Open R or RStudio in the repository folder and run:
+### Option B: Re-run the Offline Data Cleaning & Audit Pipeline
 
 ```r
-shiny::runApp("New.R")
-# Or, if your main entry file is named app.R:
-# shiny::runApp("app.R")
+source("Rcoding and csv/Rcoding.R")
 ```
 
-If an internet connection is available, the app loads the raw CSVs directly from GitHub. If offline, ensure `Air_Temp.csv`, `Wind_speed.csv`, and `Air_Pres.csv` are placed in the project root or inside `Rcoding and csv/`.
-
----
-
-## 6. Reproducibility Checklist
-
-* \[x\] Real-world NASA Earthdata GLDAS climate data for Vietnam ($n = 23,740$ daily obs, 1950–2014)
-* \[x\] Standalone data cleaning & auditing script (`Rcoding-v2.R`)
-* \[x\] Modular ShinyR application with error handling and overflow-safe MLE engine
-* \[x\] Interactive 2D/3D likelihood surfaces, Profile Likelihood CIs, and GOF diagnostics
-* \[x\] Clear documentation for local and cloud reproduction
+Running this script recreates `data/processed/` and `docs/` locally inside `Rcoding and csv/` and bundles all 13 output files into `Member1_Vietnam_Climate_Outputs.zip` (matching the pre-uploaded files in `Vietnam_Climate_Outputs/`).
