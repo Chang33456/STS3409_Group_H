@@ -1,0 +1,4 @@
+Season,n_days,Wind_ms_mean,Wind_ms_sd,Tair_C_mean,Tair_C_sd,Psurf_hPa_mean,Psurf_hPa_sd
+Northeast Monsoon (Nov-Mar),9830,3.06,0.54,21.36,1.91,969.06,2.18
+Southwest Monsoon (May-Sep),9945,2.33,0.5,26.86,0.72,962.52,1.87
+Inter-Monsoon (Apr & Oct),3965,2.32,0.47,25.14,1.2,966.23,1.95

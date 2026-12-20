@@ -1,0 +1,10 @@
+variable,series,n_obs,lag1_acf,lag7_acf,lag30_acf,ljung_box_lag,ljung_box_Q,ljung_box_pval
+Wind_ms,Daily (all),23740,0.8721,0.5737,0.332,10,99501.77,0
+Wind_ms,Thinned (10-day),2374,0.5446,-0.018,-0.0062,10,1744.96,0
+Wind_ms,Annual Maxima (ann_max),65,0.0887,0.0083,-0.0102,10,27.59,0.002097238796282319
+Tair_C,Daily (all),23740,0.969,0.8904,0.7417,10,196000.87,0
+Tair_C,Thinned (10-day),2374,0.8761,0.2751,0.3207,10,7066.37,0
+Tair_C,Annual Maxima (ann_max),65,0.057,0.0777,-0.0424,10,9.27,0.5070317846875848
+Psurf_hPa,Daily (all),23740,0.9674,0.8579,0.7062,10,185859.95,0
+Psurf_hPa,Thinned (10-day),2374,0.8393,0.2971,0.3541,10,6686.63,0
+Psurf_hPa,Annual Maxima (ann_max),65,-0.0477,-0.2054,-0.096,10,24.79,0.00575426290247083

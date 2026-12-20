@@ -1,0 +1,4 @@
+variable,source,n_raw,n_bad_date,n_raw_na,n_fill_9999,n_dups_raw,n_clean
+Tair_K,Air_Temp.csv,23740,0,0,0,0,23740
+Wind_ms,Wind_speed.csv,23740,0,0,0,0,23740
+Psurf_Pa,Air_Pres.csv,23740,0,0,0,0,23740
