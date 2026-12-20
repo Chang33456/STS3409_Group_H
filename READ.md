@@ -1,6 +1,6 @@
 # STS3409: Interactive Maximum Likelihood Estimation for Vietnam Climate Indicators
 
-[![R](https://img.shields.io/badge/R-%3E%3D%204.2.0-blue.svg)](https://www.r-project.org/) [![Shiny](https://img.shields.io/badge/Shiny-Interactive%20Dashboard-2E86C1.svg)](https://shiny.posit.co/) [![Course](https://img.shields.io/badge/Course-STS3409%20Computational%20Statistics-1B4F72.svg)](#)
+[![R](https://img.shields.io/badge/R-%3E%3D%204.2.0-blue.svg)](https://www.r-project.org/) [![Shiny]https://farhatinfathillah.shinyapps.io/myshinyapp/] [![Course](https://img.shields.io/badge/Course-STS3409%20Computational%20Statistics-1B4F72.svg)](#)
 
 An interactive **ShinyR** web application and reproducible data-wrangling pipeline applying **Maximum Likelihood Estimation (MLE)** methods (Chapter 5) to over 60 years of daily climatological records for **Vietnam (ASEAN)**.
 
