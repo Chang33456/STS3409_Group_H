@@ -7,7 +7,7 @@ An interactive **ShinyR** web application and reproducible data-wrangling pipeli
 * **Course:** STS3409 – Computational Statistics (Group Assignment 1, SCL)
 * **Instructor:** Dr. Ahmad Hakiim Jamaluddin
 * **Study Region:** Vietnam (ASEAN)
-* **Repository:** [Chang33456/STS3409](https://github.com/Chang33456/STS3409)
+* **Repository:** [Chang33456/STS3409_Group_H](https://github.com/Chang33456/STS3409)
 * **Live Shiny App:** https://farhatinfathillah.shinyapps.io/myshinyapp/
 
 ---
@@ -48,14 +48,14 @@ STS3409/
 └── README.md                 # Project documentation & reproduction guide
 ```
 
-### How `Rcoding-v2.R`, the Shiny App, and the Data Source Work Together
+### How `ShinyR`, the Shiny App, and the Data Source Work Together
 
 To ensure both **scientific reproducibility** and **reliable cloud deployment** on `shinyapps.io`, this repository separates offline auditing from the interactive web application while enforcing the **exact same cleaning logic** (`clean_gldas_df()`):
 
-1. **`Rcoding-v2.R` (Offline Data Cleaning & Audit Pipeline):**
+1. **`ShinyR` (Offline Data Cleaning & Audit Pipeline):**
    * **Read Order:** Checks local CSV files first, with automatic fallback to GitHub (`Rcoding and csv/` and repo root).
    * **Purpose:** Performs strict ingestion auditing (checking missing dates, duplicates, `NA`, and `-9999` codes), computes seasonal summaries, runs ACF temporal-dependency diagnostics (daily, 10-day thinned, and annual maxima), and generates the cleaned datasets (`vietnam_climate_daily_clean.csv`, `vietnam_climate_annual_maxima.csv`, etc.) along with data dictionaries for the scientific report.
-2. **ShinyR Application (`app.R` / `New.R`):**
+2. **ShinyR Application (`ShinyR`):**
    * **Read Order:** Fetches the raw CSVs directly from GitHub (`Rcoding and csv/`) as the primary source, with automatic fallback to local files if offline.
    * **Purpose:** Applies the identical `clean_gldas_df()` function (`skip = 8`, trim date whitespace, coerce numeric, remove `NA` and `-9999`, `inner_join` by `time`, convert units, and classify the 3 monsoon regimes) so the app can run standalone in the cloud without requiring pre-generated intermediate files.
    * **Consistency Guarantee:** Both `Rcoding-v2.R` and the Shiny app produce the exact same sample size ($n = 23,740$), variable names (`time`, `Wind_ms`, `Tair_C`, `Psurf_hPa`), seasonal groupings, and statistical estimates.
