@@ -49,7 +49,7 @@ STS3409_Group_H/
 │   ├── vietnam_climate_daily_clean.rds      # Cleaned merged daily dataset, n = 23,740 (RDS)
 │   ├── vietnam_climate_thinned_10d.csv      # 10-day thinned subset (CSV)
 │   └── vietnam_climate_thinned_10d.rds      # 10-day thinned subset (RDS)
-├── Description                              # R package dependencies (standard name: DESCRIPTION)
+├── DESCRIPTION                              # R package dependencies (standard name: DESCRIPTION)
 └── README.md                                # Project documentation & reproduction guide
 ```
 
