@@ -59,9 +59,6 @@ Both scripts apply the **exact same cleaning, unit-conversion, and 3-season stra
 
 - **`Rcoding and csv/Rcoding.R`** runs **offline** (reads local CSVs first, with GitHub fallback) to perform quality audits, leap-year checks, and ACF/Ljung-Box diagnostics. All 13 generated CSV/RDS files have been collected in `Vietnam_Climate_Outputs/` for direct inspection.
 - **`ShinyR/ShinyR.R`** is **self-contained for shinyapps.io deployment**: it fetches the 3 raw CSVs directly from GitHub (`Rcoding and csv/`, with local fallback) and cleans them in memory via `clean_gldas_df()`, avoiding broken paths from missing intermediate files.
-- **Input:** 3 raw NASA GLDAS CSV files in `Rcoding and csv/` (`Air_Temp.csv`, `Wind_speed.csv`, `Air_Pres.csv`).
-- **Purpose:** Remove header noise and invalid/`-9999` values, align daily dates, convert units (`K → °C`, `Pa → hPa`), stratify monsoon seasons, and check temporal dependence (ACF/Ljung-Box).
-- **Output:** 13 cleaned datasets, audit logs, and summary tables stored in `Vietnam_Climate_Outputs/` (also bundled as `Member1_Vietnam_Climate_Outputs.zip` when run locally).
 
 ---
 
